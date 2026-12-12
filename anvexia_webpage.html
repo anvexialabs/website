@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anvexia (@anvexialabs) | Finance, Policy, History &amp; Code</title>
+  <meta name="description" content="Official hub of Anvexia (@anvexialabs). Latest financial news, Indian government orders, economic history, emerging tech, and programming tutorials." />
+
+  <!-- Fonts: Space Grotesk (Headings), Inter (Body), JetBrains Mono (Tech/Finance accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #07080c;
+      --bg-card: #10121a;
+      --bg-card-hover: #161925;
+      --border-subtle: #232738;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-indigo: #6366f1;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --yt-red: #ff0000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* --- Header --- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 8, 12, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 12px var(--accent-emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .logo span.badge {
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(99, 102, 241, 0.14);
+      color: #a5b4fc;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav a.nav-link {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+
+    nav a.nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    /* --- Buttons --- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-indigo), #4f46e5);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(99, 102, 241, 0.45);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-card-hover);
+      border-color: #3f4663;
+    }
+
+    .btn-yt {
+      background-color: #fff;
+      color: #07080c;
+      padding: 9px 16px;
+    }
+
+    .btn-yt:hover {
+      background-color: #e2e8f0;
+    }
+
+    /* --- Ticker Marquee --- */
+    .ticker-wrap {
+      background: #0c0e15;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+      padding: 10px 0;
+      white-space: nowrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .ticker-move {
+      display: inline-block;
+      animation: ticker 32s linear infinite;
+    }
+
+    .ticker-wrap:hover .ticker-move {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      display: inline-block;
+      margin-right: 48px;
+    }
+
+    .ticker-item span {
+      color: var(--accent-emerald);
+      margin-right: 6px;
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+      padding: 84px 0 72px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 720px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, rgba(16, 185, 129, 0.08) 45%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 3.85rem);
+      line-height: 1.12;
+      max-width: 860px;
+      margin: 0 auto 22px;
+    }
+
+    .typewriter-wrap {
+      display: inline-block;
+      background: linear-gradient(90deg, #818cf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      border-right: 3px solid var(--accent-emerald);
+      padding-right: 6px;
+      animation: blinkCursor 0.8s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { border-color: var(--accent-emerald); }
+      50% { border-color: transparent; }
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    /* Quick Pillar Chips in Hero */
+    .pillar-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .pillar-chip {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pillar-chip:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-indigo);
+      transform: translateY(-1px);
+    }
+
+    /* --- Shared Section Styles --- */
+    section {
+      padding: 76px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 32px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    /* --- Interactive Video Filter Tabs --- */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: #3f4663;
+    }
+
+    .filter-btn.active {
+      background: rgba(99, 102, 241, 0.16);
+      color: #a5b4fc;
+      border-color: var(--accent-indigo);
+    }
+
+    /* --- Video Grid & Glow Cards --- */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .glow-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .glow-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(99, 102, 241, 0.12), transparent 40%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .glow-card:hover::before {
+      opacity: 1;
+    }
+
+    .glow-card:hover {
+      transform: translateY(-4px);
+      border-color: #3f4663;
+    }
+
+    .video-card.hidden {
+      display: none;
+    }
+
+    .video-card.fade-in {
+      animation: fadeUp 0.35s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .video-thumb {
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #141824 0%, #0d1017 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .thumb-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: rgba(7, 8, 12, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .play-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(7, 8, 12, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.1rem;
+      transition: all 0.2s;
+    }
+
+    .video-card:hover .play-icon {
+      background: var(--yt-red);
+      border-color: var(--yt-red);
+      transform: scale(1.08);
+    }
+
+    .video-info {
+      padding: 20px;
+    }
+
+    .video-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .meta-finance { color: var(--accent-emerald); }
+    .meta-policy { color: var(--accent-amber); }
+    .meta-history { color: #f472b6; }
+    .meta-tech { color: #818cf8; }
+
+    .video-info h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .video-info p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* --- Future Storefront (Courses & Merch) --- */
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .store-card {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: default;
+    }
+
+    .status-pill {
+      display: inline-block;
+      width: fit-content;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      margin-bottom: 18px;
+    }
+
+    .store-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .store-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 24px;
+    }
+
+    /* --- Segmented Newsletter --- */
+    .newsletter-box {
+      background: linear-gradient(180deg, rgba(99, 102, 241, 0.09) 0%, var(--bg-card) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 16px;
+      padding: 52px 32px;
+      text-align: center;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .newsletter-box h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .newsletter-box p.subtitle {
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    /* Interest Toggle Pills */
+    .interest-selector {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .interest-pill {
+      font-size: 0.84rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-main);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .interest-pill.selected {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: var(--accent-emerald);
+      color: #6ee7b7;
+    }
+
+    .email-form {
+      display: flex;
+      gap: 12px;
+      max-width: 500px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .email-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .email-form input:focus {
+      border-color: var(--accent-indigo);
+    }
+
+    .form-feedback {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: #34d399;
+      display: none;
+    }
+
+    /* --- Interactive Video Preview Modal --- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      max-width: 640px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+    }
+
+    .modal-video-placeholder {
+      aspect-ratio: 16 / 9;
+      background: #07080c;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      margin: 16px 0 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* --- Footer --- */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 40px 0;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* --- Scroll Reveal --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      nav .nav-link { display: none; }
+      .hero { padding: 56px 0 48px; }
+      .newsletter-box { padding: 36px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        ANVEXIA <span class="badge">@anvexialabs</span>
+      </a>
+      <nav>
+        <a href="#videos" class="nav-link">Explore Topics</a>
+        <a href="#offerings" class="nav-link">Courses &amp; Merch</a>
+        <a href="#newsletter" class="nav-link">The Brief</a>
+        <a href="https://www.youtube.com/@anvexialabs?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn btn-yt">
+          ▶ Subscribe
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Live Topic Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-move">
+      <div class="ticker-item"><span>▲</span> FINANCIAL NEWS &amp; MARKETS</div>
+      <div class="ticker-item"><span>§</span> GOVT ORDERS &amp; GAZETTE UPDATES</div>
+      <div class="ticker-item"><span>◆</span> INDIAN ECONOMY &amp; HISTORY</div>
+      <div class="ticker-item"><span>⚡</span> EMERGING TECH &amp; AI</div>
+      <div class="ticker-item"><span>&lt;/&gt;</span> PROGRAMMING TUTORIALS</div>
+      <!-- Duplicate for seamless loop -->
+      <div class="ticker-item"><span>▲</span> FINANCIAL NEWS &amp; MARKETS</div>
+      <div class="ticker-item"><span>§</span> GOVT ORDERS &amp; GAZETTE UPDATES</div>
+      <div class="ticker-item"><span>◆</span> INDIAN ECONOMY &amp; HISTORY</div>
+      <div class="ticker-item"><span>⚡</span> EMERGING TECH &amp; AI</div>
+      <div class="ticker-item"><span>&lt;/&gt;</span> PROGRAMMING TUTORIALS</div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" style="border-top: none;">
+    <div class="container">
+      <div class="hero-tag">ANVEXIA LABS • INDIA'S POLICY, MACRO &amp; TECH HUB</div>
+      <h1>
+        Decoding <br>
+        <span class="typewriter-wrap" id="typewriter">Financial News.</span>
+      </h1>
+      <p>
+        From RBI policies, Government orders, and India's economic history to cutting-edge tech shifts and hands-on programming tutorials—understand the systems shaping tomorrow, and learn how to build for them.
+      </p>
+
+      <div class="hero-cta">
+        <a href="https://www.youtube.com/@anvexialabs" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Watch @anvexialabs on YouTube
+        </a>
+        <a href="#newsletter" class="btn btn-secondary">
+          Get the Weekly Brief
+        </a>
+      </div>
+
+      <!-- Interactive Quick-Jump Topic Pills -->
+      <div class="pillar-bar">
+        <button class="pillar-chip" onclick="jumpToCategory('finance')">📈 Financial News</button>
+        <button class="pillar-chip" onclick="jumpToCategory('policy')">📜 Govt Orders &amp; Policy</button>
+        <button class="pillar-chip" onclick="jumpToCategory('history')">🏛️ Indian Economy &amp; History</button>
+        <button class="pillar-chip" onclick="jumpToCategory('tech')">💻 Tech &amp; Programming</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Video Explorer -->
+  <section id="videos" class="reveal">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Explore by Subject</h2>
+          <p>Filter deep dives, policy breakdowns, and coding tutorials.</p>
+        </div>
+        <a href="https://www.youtube.com/@anvexialabs/videos" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          Full Video Library →
+        </a>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-btn active" data-filter="all">All Topics</button>
+        <button class="filter-btn" data-filter="finance">Finance &amp; Markets</button>
+        <button class="filter-btn" data-filter="policy">Govt Orders</button>
+        <button class="filter-btn" data-filter="history">Economy &amp; History</button>
+        <button class="filter-btn" data-filter="tech">Tech &amp; Coding</button>
+      </div>
+
+      <div class="video-grid" id="videoGrid">
+        <!-- Card 1: Finance -->
+        <div class="glow-card video-card" data-category="finance" onclick="openVideoModal('Financial News &amp; Markets', 'How Monetary Policy &amp; Interest Rate Shifts Move Indian Markets', 'A clear breakdown of macro indicators, inflation trends, and what retail investors &amp; builders need to watch next.')">
+          <div class="video-thumb">
+            <span class="thumb-tag">FINANCE</span>
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="video-info">
+            <div class="video-meta meta-finance">Markets &amp; Macro</div>
+            <h3>How Monetary Policy &amp; Rate Shifts Move Indian Markets</h3>
+            <p>Actionable financial news analysis without the sensational noise.</p>
+          </div>
+        </div>
+
+        <!-- Card 2: Govt Orders -->
+        <div class="glow-card video-card" data-category="policy" onclick="openVideoModal('Government Orders', 'Decoding Latest Gazette Notifications &amp; Regulatory Circulars', 'We read the dense legal PDFs from ministries and regulators so you know exactly what changed and who it impacts.')">
+          <div class="video-thumb">
+            <span class="thumb-tag">GOVT ORDER</span>
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="video-info">
+            <div class="video-meta meta-policy">Policy &amp; Governance</div>
+            <h3>Decoding Latest Gazette Notifications &amp; Regulatory Circulars</h3>
+            <p>Simplified breakdowns of new government directives, compliance, and public impact.</p>
+          </div>
+        </div>
+
+        <!-- Card 3: Indian Economy & History -->
+        <div class="glow-card video-card" data-category="history" onclick="openVideoModal('Indian Economy &amp; History', 'From 1991 Reforms to Digital Public Infrastructure: India\'s Economic Arc', 'Tracing the historical decisions and economic turning points that shaped modern India\'s growth engine.')">
+          <div class="video-thumb">
+            <span class="thumb-tag">HISTORY</span>
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="video-info">
+            <div class="video-meta meta-history">Indian Economy &amp; History</div>
+            <h3>From 1991 Reforms to DPI: India's Economic Turning Points</h3>
+            <p>Understanding today's economy by studying the history behind the policies.</p>
+          </div>
+        </div>
+
+        <!-- Card 4: Tech Developments -->
+        <div class="glow-card video-card" data-category="tech" onclick="openVideoModal('Emerging Tech', 'AI Infrastructure, Semiconductors &amp; Tech Shifts You Can\'t Ignore', 'Analyzing the newest breakthroughs in AI models, developer tooling, and India\'s growing tech ecosystem.')">
+          <div class="video-thumb">
+            <span class="thumb-tag">TECH NEWS</span>
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="video-info">
+            <div class="video-meta meta-tech">Tech Developments</div>
+            <h3>AI Infrastructure &amp; Semiconductor Shifts Explained</h3>
+            <p>Clear technical context on the innovations reshaping software and hardware.</p>
+          </div>
+        </div>
+
+        <!-- Card 5: Programming Tutorials -->
+        <div class="glow-card video-card" data-category="tech" onclick="openVideoModal('Programming Tutorial', 'Build Real-World Projects: Python, APIs &amp; Financial Data Automation', 'Step-by-step coding tutorials designed for builders—turning raw data and APIs into working applications.')">
+          <div class="video-thumb">
+            <span class="thumb-tag">TUTORIAL</span>
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="video-info">
+            <div class="video-meta meta-tech">Programming Tutorial</div>
+            <h3>Python &amp; APIs: Automating Financial &amp; Market Data</h3>
+            <p>Hands-on, zero-fluff coding walkthroughs you can follow line by line.</p>
+          </div>
+        </div>
+
+        <!-- Card 6: Economy + Policy Intersection -->
+        <div class="glow-card video-card" data-category="finance" onclick="openVideoModal('Budget &amp; Policy', 'Union Budget, Taxation &amp; Capital Flows: What the Numbers Say', 'Looking past the headlines to inspect fiscal deficits, capex allocations, and sector-by-sector opportunities.')">
+          <div class="video-thumb">
+            <span class="thumb-tag">MACRO</span>
+            <div class="play-icon">▶</div>
+          </div>
+          <div class="video-info">
+            <div class="video-meta meta-finance">Fiscal Policy</div>
+            <h3>Taxation, Capex &amp; Capital Flows: Reading Between the Lines</h3>
+            <p>Where public money goes and what it signals for businesses and investors.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Progressive Monetization Section (Courses & Merch) -->
+  <section id="offerings" class="reveal">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Anvexia Academy &amp; Store</h2>
+          <p>Structured courses and lab gear launching soon. Reserve your spot for founding-member pricing.</p>
+        </div>
+      </div>
+
+      <div class="store-grid">
+        <!-- Course Track 1: Tech & Code -->
+        <div class="glow-card store-card">
+          <div>
+            <span class="status-pill">COURSE • WAITLIST OPEN</span>
+            <h3>Applied Programming &amp; FinTech Lab</h3>
+            <p>
+              Hands-on cohorts teaching Python, APIs, automation, and building data-driven financial tools from scratch.
+            </p>
+          </div>
+          <!-- PHASE 2: Swap href to your Razorpay/Topmate/Graphy/Gumroad course checkout link -->
+          <a href="#newsletter" onclick="selectWaitlist('Tech &amp; Coding Course', 'Tech &amp; Coding')" class="btn btn-primary" style="width: fit-content;">
+            Join Coding Waitlist
+          </a>
+        </div>
+
+        <!-- Course Track 2: Macro, Policy & History -->
+        <div class="glow-card store-card">
+          <div>
+            <span class="status-pill">COURSE • WAITLIST OPEN</span>
+            <h3>Decoding Indian Macro &amp; Policy</h3>
+            <p>
+              A structured framework to read RBI circulars, Government orders, economic history, and market cycles like an analyst.
+            </p>
+          </div>
+          <!-- PHASE 2: Swap href to your course checkout link -->
+          <a href="#newsletter" onclick="selectWaitlist('Macro &amp; Policy Course', 'Finance &amp; Policy')" class="btn btn-primary" style="width: fit-content;">
+            Join Finance Waitlist
+          </a>
+        </div>
+
+        <!-- Merch -->
+        <div class="glow-card store-card">
+          <div>
+            <span class="status-pill">MERCH • DROP 01</span>
+            <h3>Anvexia Lab Gear</h3>
+            <p>
+              Minimalist desk mats, heavy-cotton hoodies, and developer-friendly studio accessories designed for late-night research and coding.
+            </p>
+          </div>
+          <!-- PHASE 2: Swap href to your Shopify / Blinkstore / Printful storefront -->
+          <a href="#newsletter" onclick="selectWaitlist('Merch Drop 01', 'Merch Updates')" class="btn btn-secondary" style="width: fit-content;">
+            Notify Me on Drop
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Segmented Newsletter / Lead Capture -->
+  <section id="newsletter" class="reveal">
+    <div class="container">
+      <div class="newsletter-box">
+        <span class="hero-tag mono" id="waitlist-badge">THE ANVEXIA BRIEF • FREE WEEKLY DIGEST</span>
+        <h2>Stay Ahead of Policy, Markets &amp; Code.</h2>
+        <p class="subtitle">
+          Select the topics you care about most. Get summarized govt orders, market insights, code snippets, and early access to courses &amp; merch.
+        </p>
+
+        <!-- Interactive Topic Selector -->
+        <div class="interest-selector" id="interestSelector">
+          <div class="interest-pill selected" data-topic="Finance & Policy">📈 Finance &amp; Govt Orders</div>
+          <div class="interest-pill" data-topic="Economy & History">🏛️ Indian Economy &amp; History</div>
+          <div class="interest-pill selected" data-topic="Tech & Coding">💻 Tech &amp; Programming</div>
+          <div class="interest-pill" data-topic="Merch Updates">👕 Merch Drops</div>
+        </div>
+
+        <!-- MARKETING NOTE: Connect form to Kit (ConvertKit), Beehiiv, or MailerLite using tags matching the selected pills -->
+        <form class="email-form" id="leadForm" onsubmit="handleSubscribe(event)">
+          <input type="email" id="emailInput" placeholder="Enter your best email..." required />
+          <button type="submit" class="btn btn-primary">Join Free</button>
+        </form>
+        <p class="form-feedback" id="formFeedback"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-flex">
+      <div>
+        <strong>ANVEXIA</strong> &copy; <span id="year"></span> &bull; <span class="mono">@anvexialabs</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@anvexialabs" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="#videos">Topics</a>
+        <a href="mailto:hello@anvexialabs.com">Business &amp; Partnerships</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Video Modal -->
+  <div class="modal-backdrop" id="videoModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeVideoModal()" aria-label="Close modal">&times;</button>
+      <span class="hero-tag mono" id="modalCategory" style="margin-bottom: 10px;">TOPIC</span>
+      <h3 id="modalTitle" style="font-size: 1.4rem;">Video Title</h3>
+      <div class="modal-video-placeholder">
+        <!-- TIP: You can replace this box with an actual YouTube <iframe> embed once you paste your Video IDs -->
+        <div style="font-size: 2rem;">▶</div>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; max-width: 420px;" id="modalDesc"></p>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <span style="font-size: 0.82rem; color: var(--text-secondary);">Watch full breakdown on YouTube</span>
+        <a href="https://www.youtube.com/@anvexialabs" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Open @anvexialabs →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Auto-update copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 2. Hero Typewriter Animation
+    const phrases = [
+      "Financial News.",
+      "Government Orders.",
+      "Indian Economy & History.",
+      "Emerging Tech.",
+      "Programming Tutorials."
+    ];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typeEl = document.getElementById('typewriter');
+
+    function typeEffect() {
+      const currentPhrase = phrases[phraseIndex];
+      if (isDeleting) {
+        typeEl.textContent = currentPhrase.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typeEl.textContent = currentPhrase.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 40 : 75;
+
+      if (!isDeleting && charIndex === currentPhrase.length) {
+        speed = 1800; // Pause at complete word
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        speed = 350;
+      }
+
+      setTimeout(typeEffect, speed);
+    }
+    typeEffect();
+
+    // 3. Interactive Video Category Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const videoCards = document.querySelectorAll('.video-card');
+
+    function applyFilter(category) {
+      filterButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === category);
+      });
+
+      videoCards.forEach(card => {
+        card.classList.remove('fade-in');
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+          void card.offsetWidth; // Trigger reflow for animation
+          card.classList.add('fade-in');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+    });
+
+    // Hero quick-jump chips
+    function jumpToCategory(category) {
+      applyFilter(category);
+      document.getElementById('videos').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 4. Cursor-tracking Radial Glow on Cards
+    document.querySelectorAll('.glow-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mouse-x', x + '%');
+        card.style.setProperty('--mouse-y', y + '%');
+      });
+    });
+
+    // 5. Interactive Video Preview Modal
+    const modal = document.getElementById('videoModal');
+    function openVideoModal(category, title, desc) {
+      document.getElementById('modalCategory').textContent = category.toUpperCase();
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      modal.classList.add('open');
+    }
+
+    function closeVideoModal() {
+      modal.classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target === modal) closeVideoModal();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeVideoModal();
+    });
+
+    // 6. Segmented Interest Pills & Waitlist Auto-Selection
+    const interestPills = document.querySelectorAll('.interest-pill');
+    interestPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pill.classList.toggle('selected');
+      });
+    });
+
+    function selectWaitlist(waitlistName, topicToSelect) {
+      const badge = document.getElementById('waitlist-badge');
+      badge.textContent = 'EARLY ACCESS: ' + waitlistName.toUpperCase();
+      interestPills.forEach(pill => {
+        if (pill.dataset.topic === topicToSelect) {
+          pill.classList.add('selected');
+        }
+      });
+      document.getElementById('emailInput').focus();
+    }
+
+    function handleSubscribe(event) {
+      event.preventDefault();
+      const email = document.getElementById('emailInput').value;
+      const selectedTopics = Array.from(document.querySelectorAll('.interest-pill.selected'))
+        .map(p => p.dataset.topic);
+
+      const feedback = document.getElementById('formFeedback');
+      const topicSummary = selectedTopics.length > 0 ? selectedTopics.join(', ') : 'All Topics';
+      feedback.textContent = `✓ Subscribed (${email}) for: ${topicSummary}. Welcome to Anvexia Labs!`;
+      feedback.style.display = 'block';
+      document.getElementById('leadForm').reset();
+    }
+
+    // 7. Smooth Scroll Reveal Animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
